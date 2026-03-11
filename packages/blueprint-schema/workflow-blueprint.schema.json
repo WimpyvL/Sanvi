@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sani.ai/schemas/workflow-blueprint.schema.json",
+  "title": "WorkflowBlueprint",
+  "type": "object",
+  "required": ["id", "name", "description", "version", "agents", "nodes", "edges", "tools", "memory", "condition_rules", "human_review_gates", "model_policy", "execution_policy", "validation"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "name": { "type": "string", "minLength": 3 },
+    "description": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "metadata": { "type": "object", "additionalProperties": true },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role", "objective", "system_prompt", "model_tier"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "objective": { "type": "string" },
+          "system_prompt": { "type": "string" },
+          "skills": { "type": "array", "items": { "type": "string" } },
+          "tool_bindings": { "type": "array", "items": { "type": "string" } },
+          "memory_bindings": { "type": "array", "items": { "type": "string" } },
+          "model_tier": { "type": "string", "enum": ["strong", "cheap"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "execution_mode", "retry_limit", "timeout_seconds"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["agent", "tool", "condition", "human_review", "switch", "merge"] },
+          "execution_mode": { "type": "string", "enum": ["sequential", "parallel", "conditional"] },
+          "agent_id": { "type": ["string", "null"] },
+          "tool_binding_id": { "type": ["string", "null"] },
+          "condition_rule_id": { "type": ["string", "null"] },
+          "human_review_gate_id": { "type": ["string", "null"] },
+          "retry_limit": { "type": "integer", "minimum": 0 },
+          "timeout_seconds": { "type": "integer", "minimum": 1 },
+          "input_schema": { "type": "object", "additionalProperties": true },
+          "output_schema": { "type": "object", "additionalProperties": true },
+          "config": { "type": "object", "additionalProperties": true }
+        },
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "condition": { "type": ["string", "null"] },
+          "label": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "adapter_type", "config"],
+        "properties": {
+          "id": { "type": "string" },
+          "adapter_type": { "type": "string" },
+          "config": { "type": "object", "additionalProperties": true }
+        },
+        "additionalProperties": false
+      }
+    },
+    "memory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "adapter_type", "namespace", "config"],
+        "properties": {
+          "id": { "type": "string" },
+          "adapter_type": { "type": "string" },
+          "namespace": { "type": "string" },
+          "ttl_seconds": { "type": ["integer", "null"] },
+          "config": { "type": "object", "additionalProperties": true }
+        },
+        "additionalProperties": false
+      }
+    },
+    "condition_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "expression", "on_true_edge"],
+        "properties": {
+          "id": { "type": "string" },
+          "expression": { "type": "string" },
+          "on_true_edge": { "type": "string" },
+          "on_false_edge": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "human_review_gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "reviewers", "sla_seconds", "required", "fallback_action"],
+        "properties": {
+          "id": { "type": "string" },
+          "reviewers": { "type": "array", "items": { "type": "string" } },
+          "sla_seconds": { "type": "integer", "minimum": 1 },
+          "required": { "type": "boolean" },
+          "fallback_action": { "type": "string", "enum": ["approve", "reject", "timeout_route"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "model_policy": {
+      "type": "object",
+      "required": ["planner_model", "executor_model", "max_tokens", "temperature"],
+      "properties": {
+        "planner_model": { "type": "string" },
+        "executor_model": { "type": "string" },
+        "critic_model": { "type": ["string", "null"] },
+        "max_tokens": { "type": "integer", "minimum": 1 },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 2 }
+      },
+      "additionalProperties": false
+    },
+    "execution_policy": {
+      "type": "object",
+      "required": ["max_concurrency", "retry_backoff_seconds", "fail_fast", "require_human_for_low_confidence", "confidence_threshold"],
+      "properties": {
+        "max_concurrency": { "type": "integer", "minimum": 1 },
+        "retry_backoff_seconds": { "type": "integer", "minimum": 0 },
+        "fail_fast": { "type": "boolean" },
+        "require_human_for_low_confidence": { "type": "boolean" },
+        "confidence_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": ["status", "errors", "warnings"],
+      "properties": {
+        "status": { "type": "string", "enum": ["draft", "valid", "invalid"] },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

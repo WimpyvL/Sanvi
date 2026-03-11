@@ -1,0 +1,31 @@
+{
+  "id": "11111111-1111-4111-8111-111111111111",
+  "name": "Research Team",
+  "description": "Planner -> Researcher -> Critic -> Summarizer",
+  "version": 1,
+  "metadata": { "template": "research-team" },
+  "agents": [
+    { "id": "planner", "name": "Planner", "role": "planner", "objective": "Plan", "system_prompt": "Plan tasks", "skills": [], "tool_bindings": [], "memory_bindings": [], "model_tier": "strong" },
+    { "id": "researcher", "name": "Researcher", "role": "researcher", "objective": "Gather", "system_prompt": "Research", "skills": [], "tool_bindings": [], "memory_bindings": [], "model_tier": "cheap" },
+    { "id": "critic", "name": "Critic", "role": "critic", "objective": "Critique", "system_prompt": "Critique", "skills": [], "tool_bindings": [], "memory_bindings": [], "model_tier": "cheap" },
+    { "id": "summarizer", "name": "Summarizer", "role": "summarizer", "objective": "Summarize", "system_prompt": "Summarize", "skills": [], "tool_bindings": [], "memory_bindings": [], "model_tier": "cheap" }
+  ],
+  "nodes": [
+    { "id": "n1", "name": "Plan", "type": "agent", "execution_mode": "sequential", "agent_id": "planner", "tool_binding_id": null, "condition_rule_id": null, "human_review_gate_id": null, "retry_limit": 1, "timeout_seconds": 120, "input_schema": {}, "output_schema": {}, "config": {} },
+    { "id": "n2", "name": "Research", "type": "agent", "execution_mode": "sequential", "agent_id": "researcher", "tool_binding_id": null, "condition_rule_id": null, "human_review_gate_id": null, "retry_limit": 1, "timeout_seconds": 120, "input_schema": {}, "output_schema": {}, "config": {} },
+    { "id": "n3", "name": "Critique", "type": "agent", "execution_mode": "sequential", "agent_id": "critic", "tool_binding_id": null, "condition_rule_id": null, "human_review_gate_id": null, "retry_limit": 1, "timeout_seconds": 120, "input_schema": {}, "output_schema": {}, "config": {} },
+    { "id": "n4", "name": "Summarize", "type": "agent", "execution_mode": "sequential", "agent_id": "summarizer", "tool_binding_id": null, "condition_rule_id": null, "human_review_gate_id": null, "retry_limit": 1, "timeout_seconds": 120, "input_schema": {}, "output_schema": {}, "config": {} }
+  ],
+  "edges": [
+    { "id": "e1", "source": "n1", "target": "n2", "condition": null, "label": null },
+    { "id": "e2", "source": "n2", "target": "n3", "condition": null, "label": null },
+    { "id": "e3", "source": "n3", "target": "n4", "condition": null, "label": null }
+  ],
+  "tools": [],
+  "memory": [],
+  "condition_rules": [],
+  "human_review_gates": [],
+  "model_policy": { "planner_model": "gpt-5", "executor_model": "gpt-5-mini", "critic_model": "gpt-5-mini", "max_tokens": 4096, "temperature": 0.2 },
+  "execution_policy": { "max_concurrency": 4, "retry_backoff_seconds": 2, "fail_fast": false, "require_human_for_low_confidence": true, "confidence_threshold": 0.65 },
+  "validation": { "status": "valid", "errors": [], "warnings": [] }
+}

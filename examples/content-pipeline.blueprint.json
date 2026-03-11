@@ -1,0 +1,17 @@
+{
+  "id": "22222222-2222-4222-8222-222222222222",
+  "name": "Content Pipeline",
+  "description": "Outline -> Draft -> SEO -> Editor",
+  "version": 1,
+  "metadata": { "template": "content-pipeline" },
+  "agents": [],
+  "nodes": [],
+  "edges": [],
+  "tools": [],
+  "memory": [],
+  "condition_rules": [],
+  "human_review_gates": [],
+  "model_policy": { "planner_model": "gpt-5", "executor_model": "gpt-5-mini", "critic_model": "gpt-5-mini", "max_tokens": 4096, "temperature": 0.2 },
+  "execution_policy": { "max_concurrency": 4, "retry_backoff_seconds": 2, "fail_fast": false, "require_human_for_low_confidence": false, "confidence_threshold": 0.6 },
+  "validation": { "status": "draft", "errors": [], "warnings": ["Populate nodes and edges"] }
+}

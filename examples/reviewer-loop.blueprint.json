@@ -1,0 +1,19 @@
+{
+  "id": "33333333-3333-4333-8333-333333333333",
+  "name": "Reviewer Loop",
+  "description": "Executor -> Reviewer -> (pass/fix loop)",
+  "version": 1,
+  "metadata": { "template": "reviewer-loop" },
+  "agents": [],
+  "nodes": [],
+  "edges": [],
+  "tools": [],
+  "memory": [],
+  "condition_rules": [
+    { "id": "quality_gate", "expression": "context.score >= 0.8", "on_true_edge": "e_pass", "on_false_edge": "e_fix" }
+  ],
+  "human_review_gates": [],
+  "model_policy": { "planner_model": "gpt-5", "executor_model": "gpt-5-mini", "critic_model": "gpt-5-mini", "max_tokens": 4096, "temperature": 0.2 },
+  "execution_policy": { "max_concurrency": 2, "retry_backoff_seconds": 2, "fail_fast": false, "require_human_for_low_confidence": false, "confidence_threshold": 0.6 },
+  "validation": { "status": "draft", "errors": [], "warnings": ["Add loop-safe max iterations"] }
+}

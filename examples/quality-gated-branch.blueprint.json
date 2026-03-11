@@ -1,0 +1,21 @@
+{
+  "id": "44444444-4444-4444-8444-444444444444",
+  "name": "Quality Gated Branch",
+  "description": "Critic score routes to publish or human review",
+  "version": 1,
+  "metadata": { "template": "quality-gated-branch" },
+  "agents": [],
+  "nodes": [],
+  "edges": [],
+  "tools": [],
+  "memory": [],
+  "condition_rules": [
+    { "id": "low_conf", "expression": "context.confidence < 0.65", "on_true_edge": "e_review", "on_false_edge": "e_publish" }
+  ],
+  "human_review_gates": [
+    { "id": "human_gate_1", "reviewers": ["ops@local"], "sla_seconds": 900, "required": true, "fallback_action": "timeout_route" }
+  ],
+  "model_policy": { "planner_model": "gpt-5", "executor_model": "gpt-5-mini", "critic_model": "gpt-5-mini", "max_tokens": 4096, "temperature": 0.2 },
+  "execution_policy": { "max_concurrency": 4, "retry_backoff_seconds": 2, "fail_fast": false, "require_human_for_low_confidence": true, "confidence_threshold": 0.65 },
+  "validation": { "status": "draft", "errors": [], "warnings": ["Populate nodes and branch edges"] }
+}

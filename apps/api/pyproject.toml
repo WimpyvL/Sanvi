@@ -1,0 +1,18 @@
+[project]
+name = "sani-workflow-api"
+version = "0.1.0"
+description = "Intent-to-multi-agent workflow compiler backend"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.116.0",
+  "uvicorn[standard]>=0.35.0",
+  "pydantic>=2.11.0",
+  "pydantic-settings>=2.10.0",
+  "python-dotenv>=1.0.1",
+  "sqlalchemy>=2.0.36",
+  "psycopg[binary]>=3.2.1"
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
